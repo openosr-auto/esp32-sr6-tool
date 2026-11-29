@@ -1303,8 +1303,8 @@ class App {
       let lastVal = 5000;
       sl.addEventListener('change', () => {
         if (this.wifiClient.connected) {
-          const val = sl.value;
-          const diff = Math.abs(val - lastVal);
+          const val = String(sl.value).padStart(4, '0');
+          const diff = Math.abs(sl.value - lastVal);
           const interval = Math.min(120, Math.max(30, diff / 20));
           this.wifiClient.sendTCode(a.id + val + 'I' + interval);
           lastVal = val;
@@ -1312,8 +1312,8 @@ class App {
       });
       sl.addEventListener('input', () => {
         if (this.wifiClient.connected && Math.abs(sl.value - lastVal) > 15) {
-          const val = sl.value;
-          const diff = Math.abs(val - lastVal);
+          const val = String(sl.value).padStart(4, '0');
+          const diff = Math.abs(sl.value - lastVal);
           const interval = Math.min(120, Math.max(30, diff / 20));
           this.wifiClient.sendTCode(a.id + val + 'I' + interval);
           lastVal = val;
@@ -2154,8 +2154,8 @@ class App {
       let lastVal = 5000;
       sl.addEventListener('change', () => {
         if (this.zWriter) {
-          const val = sl.value;
-          const diff = Math.abs(val - lastVal);
+          const val = String(sl.value).padStart(4, '0');
+          const diff = Math.abs(sl.value - lastVal);
           const interval = Math.min(120, Math.max(30, diff / 20));
           this.zWriter.write(new TextEncoder().encode(a.id + val + 'I' + interval + '\n'));
           lastVal = val;
@@ -2163,8 +2163,8 @@ class App {
       });
       sl.addEventListener('input', () => {
         if (this.zWriter && Math.abs(sl.value - lastVal) > 15) {
-          const val = sl.value;
-          const diff = Math.abs(val - lastVal);
+          const val = String(sl.value).padStart(4, '0');
+          const diff = Math.abs(sl.value - lastVal);
           const interval = Math.min(120, Math.max(30, diff / 20));
           this.zWriter.write(new TextEncoder().encode(a.id + val + 'I' + interval + '\n'));
           lastVal = val;
